@@ -1,0 +1,4 @@
+.woocommerce .quantity .qty{min-height:38px;border:1px solid #dfe3e9;border-radius:5px;}
+.woocommerce div.product div.images img{border-radius:8px;}
+.woocommerce div.product .woocommerce-tabs ul.tabs li{border-radius:5px 5px 0 0;}
+.woocommerce span.onsale{background:var(--red);min-width:44px;min-height:44px;line-height:44px;}

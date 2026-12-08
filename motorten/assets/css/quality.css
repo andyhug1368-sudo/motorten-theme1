@@ -1,0 +1,429 @@
+/* MOTORTEN 1.3.1 — audited storefront, accessibility and WooCommerce refinements */
+:root {
+  --motorten-focus: #1457c5;
+  --motorten-soft-red: #fff1f2;
+  --motorten-text: #202630;
+  --motorten-muted: #596474;
+}
+
+/* Keyboard access and predictable focus visibility. */
+.skip-link {
+  position: fixed;
+  z-index: 9999;
+  top: 10px;
+  right: 10px;
+  padding: 11px 16px;
+  color: #fff;
+  background: var(--carbon);
+  border: 2px solid #fff;
+  border-radius: 7px;
+  transform: translateY(-160%);
+  transition: transform .18s ease;
+}
+.skip-link:focus { transform: translateY(0); color: #fff; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--motorten-focus) !important;
+  outline-offset: 3px;
+  box-shadow: none !important;
+}
+
+/* Keep long product names, SKUs and Persian labels readable. */
+body { color: var(--motorten-text); }
+.topbar { font-size: 11px; }
+.main-nav a { font-size: 13px; }
+.main-nav .current-menu-item > a,
+.main-nav .current_page_item > a,
+.main-nav .current-menu-ancestor > a { color: var(--red); font-weight: 900; }
+.main-nav .current-menu-item > a::after,
+.main-nav .current_page_item > a::after,
+.main-nav .current-menu-ancestor > a::after { content:""; position:absolute; right:0; left:0; bottom:6px; height:2px; border-radius:3px; background:var(--red); }
+.search-wrap input { font-size: 14px; }
+.search-submit { min-height: 40px; font-size: 13px; }
+.section-heading h2 { line-height: 1.6; }
+.section-heading p { color: #596474; font-size: 12px; line-height: 1.9; }
+.text-link { font-size: 12px; }
+.finder-heading p,
+.finder-note { color: #596474; font-size: 12px; line-height: 1.9; }
+.finder-fields input,
+.finder-fields select { min-height: 44px; font-size: 14px; }
+.btn { min-height: 44px; font-size: 13px; }
+
+/* Visible homepage H1 and service entry point. */
+.home-intro { display:flex; align-items:center; justify-content:space-between; gap:24px; padding-top:18px; padding-bottom:7px; }
+.home-intro-copy { min-width:0; }
+.home-intro .section-kicker { margin-bottom:2px; }
+.home-intro h1 { margin:2px 0 0; color:#171b22; font-size:clamp(21px,2.1vw,29px); font-weight:950; line-height:1.55; }
+.home-intro p { margin:2px 0 0; color:#596474; font-size:12px; line-height:1.8; }
+.home-intro-cta { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; gap:12px; min-height:44px; padding:9px 16px; border-radius:7px; color:#fff; background:var(--red); font-size:12px; font-weight:900; box-shadow:0 6px 16px rgba(220,21,31,.18); }
+.home-intro-cta:hover { color:#fff; background:var(--red-dark); }
+.home-intro-cta span { font-size:18px; }
+
+/* Accessible, clickable hero carousel. */
+.hero-slider { isolation: isolate; }
+.hero-slide { overflow: hidden; }
+.hero-slide-link,
+.hero-slide picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.hero-slide-link { z-index: 1; }
+.hero-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hero-slide-rare img { object-fit: contain !important; }
+.hero-slide-link:focus-visible { outline-offset: -6px !important; }
+.slider-arrow {
+  width: 46px;
+  height: 46px;
+  font-size: 27px;
+  background: rgba(17, 19, 24, .82);
+  border-color: rgba(255,255,255,.62);
+}
+.slider-dots { gap: 5px; bottom: 9px; }
+.dot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+}
+.dot::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.78);
+  transition: width .18s ease, background .18s ease;
+}
+.dot.active::before { width: 20px; background: var(--red); }
+.slider-toggle {
+  position: absolute;
+  z-index: 5;
+  left: 14px;
+  top: 14px;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(17,19,24,.82);
+  font-size: 14px;
+}
+.slider-toggle:hover { background: var(--red-dark); }
+
+/* Compact category cards: icon-first instead of repeated oversized fallback photography. */
+.motorten-category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.motorten-category-card {
+  display: flex;
+  min-width: 0;
+  min-height: 142px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: 0 3px 12px rgba(17,19,24,.035);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.motorten-category-card:hover {
+  color: var(--ink);
+  border-color: #e5a0a4;
+  box-shadow: 0 12px 26px rgba(17,19,24,.08);
+  transform: translateY(-3px);
+}
+.motorten-category-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--red);
+  background: var(--motorten-soft-red);
+  border: 1px solid #ffe0e2;
+  border-radius: 12px;
+}
+.motorten-category-svg { display: block; width: 32px; height: 32px; }
+.motorten-category-card > b {
+  display: block;
+  max-width: 100%;
+  color: #202630;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.motorten-category-meta {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #596474;
+}
+.motorten-category-meta small { color: #596474; font-size: 11px; }
+.motorten-category-meta i { color: var(--red); font-size: 18px; font-style: normal; }
+
+/* Product cards and catalog actions. */
+.product-card { min-width: 0; }
+.product-name { min-height: 3.5em; color: #202630; font-size: 14px; line-height: 1.75; }
+.product-category { color: #596474; font-size: 11px; line-height: 1.7; }
+.product-stock { color: #46515f; font-size: 11px; line-height: 1.7; }
+.product-stock-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 58%;
+  padding: 3px 7px;
+  color: #246746;
+  background: #eaf7f0;
+  border-radius: 30px;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: normal;
+  text-align: center;
+}
+.product-stock-chip.on-backorder { color: #76520e; background: #fff5dc; }
+.product-stock-chip.out-of-stock { color: #8d2930; background: #fff0f1; }
+.stock-dot.on-backorder { background: #d29a24; }
+.stock-dot.out-of-stock { background: #c94b52; }
+.product-price { white-space: normal; }
+.product-price .motorten-contact-price {
+  display: inline-block;
+  color: var(--red);
+  font-size: 15px;
+  font-weight: 900;
+  white-space: normal;
+}
+.product-actions { gap: 7px; }
+.mini-btn {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 40px;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+.product-visual img { max-width: 100%; max-height: 100%; }
+
+/* WooCommerce archive, product detail, cart, checkout and account pages. */
+.motorten-woocommerce-content { min-width: 0; }
+.woocommerce .woocommerce-breadcrumb { color: #596474; font-size: 12px; line-height: 1.8; }
+.woocommerce .woocommerce-result-count { color: #596474; font-size: 12px; }
+.woocommerce .woocommerce-ordering select,
+.woocommerce-page .woocommerce-ordering select {
+  min-height: 42px;
+  padding: 7px 35px 7px 12px;
+  color: #303946;
+  background-color: #fff;
+  border: 1px solid #d6dbe3;
+  border-radius: 7px;
+}
+.woocommerce ul.products,
+.woocommerce-page ul.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 28px !important;
+}
+.woocommerce ul.products::before,
+.woocommerce ul.products::after { display: none !important; content: none !important; }
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+  float: none !important;
+  width: auto !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: right;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.woocommerce ul.products li.product:hover { border-color: #e5a0a4; box-shadow: 0 10px 24px rgba(17,19,24,.07); transform: translateY(-2px); }
+.woocommerce ul.products li.product a img {
+  width: 100%;
+  height: 190px;
+  margin: 0 0 10px;
+  object-fit: contain;
+  background: #f7f8fa;
+  border-radius: 7px;
+}
+.woocommerce ul.products li.product .woocommerce-loop-product__title { min-height: 3.5em; padding: 0; color: #202630; font-size: 14px; line-height: 1.75; }
+.woocommerce ul.products li.product .price { color: var(--red); font-size: 15px; font-weight: 900; }
+.woocommerce span.onsale { top: 10px; right: 10px; min-width: auto; min-height: 0; padding: 5px 10px; border-radius: 30px; color: #fff; background: var(--red); font-size: 11px; line-height: 1.5; }
+.woocommerce ul.products li.product .button,
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit {
+  min-height: 42px;
+  padding: 10px 14px;
+  color: #fff;
+  background: var(--red);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.woocommerce ul.products li.product .button:hover,
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce #respond input#submit:hover { color: #fff; background: var(--red-dark); }
+.woocommerce div.product { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 28px; align-items: start; }
+.woocommerce div.product .woocommerce-product-gallery,
+.woocommerce div.product .summary { float: none; width: auto; min-width: 0; margin: 0; }
+.woocommerce div.product .woocommerce-product-gallery { overflow: hidden; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.woocommerce div.product .woocommerce-product-gallery__wrapper { margin: 0; }
+.woocommerce div.product .woocommerce-product-gallery__image img { border-radius: 8px; }
+.woocommerce div.product .product_title { color: #1d2530; font-size: clamp(21px, 2vw, 29px); line-height: 1.7; }
+.woocommerce div.product p.price,
+.woocommerce div.product span.price { color: var(--red); font-size: 25px; font-weight: 900; }
+.woocommerce div.product .woocommerce-product-details__short-description { color: #4f5b69; font-size: 14px; line-height: 2; }
+.woocommerce div.product form.cart { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+.woocommerce div.product form.cart .quantity .qty { width: 90px; min-height: 44px; font-size: 14px; }
+.woocommerce div.product form.cart .button { min-height: 46px; flex: 1 1 180px; }
+.woocommerce div.product .product_meta { padding-top: 15px; color: #596474; border-top: 1px solid var(--line); font-size: 12px; line-height: 2; }
+.woocommerce div.product .woocommerce-tabs { grid-column: 1 / -1; margin-top: 14px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.woocommerce div.product .woocommerce-tabs ul.tabs { padding: 0; }
+.woocommerce div.product .woocommerce-tabs ul.tabs::before { border-bottom-color: var(--line); }
+.woocommerce div.product .woocommerce-tabs ul.tabs li { border-color: var(--line); background: #f7f8fa; }
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active { background: #fff; border-bottom-color: #fff; }
+.woocommerce div.product .related { grid-column: 1 / -1; width: 100%; margin-top: 12px; }
+.woocommerce .woocommerce-message,
+.woocommerce .woocommerce-info,
+.woocommerce .woocommerce-error { border-radius: 8px; font-size: 13px; line-height: 1.9; }
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select,
+.woocommerce .select2-container .select2-selection--single {
+  min-height: 44px;
+  padding: 9px 11px;
+  color: #202630;
+  background: #fff;
+  border: 1px solid #d5dbe3;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.woocommerce table.shop_table { border-color: var(--line); border-radius: 8px; font-size: 13px; }
+.woocommerce table.shop_table th,
+.woocommerce table.shop_table td { padding: 12px; vertical-align: middle; }
+.woocommerce .cart-collaterals .cart_totals,
+.woocommerce-checkout #order_review,
+.woocommerce-checkout #customer_details,
+.woocommerce-account .woocommerce-MyAccount-content,
+.woocommerce-account .woocommerce-MyAccount-navigation { padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.woocommerce-account .woocommerce-MyAccount-navigation ul { list-style: none; margin: 0; padding: 0; }
+.woocommerce-account .woocommerce-MyAccount-navigation li { margin: 0; border-bottom: 1px solid #edf0f3; }
+.woocommerce-account .woocommerce-MyAccount-navigation a { display: block; padding: 11px 8px; color: #394453; font-size: 13px; }
+.woocommerce-account .woocommerce-MyAccount-navigation .is-active a { color: var(--red); font-weight: 900; }
+.woocommerce nav.woocommerce-pagination ul { display: flex; gap: 6px; border: 0; }
+.woocommerce nav.woocommerce-pagination ul li { border: 0; }
+.woocommerce nav.woocommerce-pagination ul li a,
+.woocommerce nav.woocommerce-pagination ul li span { display: grid; min-width: 40px; min-height: 40px; place-items: center; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; }
+.woocommerce nav.woocommerce-pagination ul li span.current { color: #fff; background: var(--red); border-color: var(--red); }
+
+/* Rare-parts process, footer contacts and mobile safe area. */
+.rare-process-media picture { display: block; }
+.rare-process-media img { display: block; width: 100%; height: auto; }
+.rare-process-card { box-shadow: 0 10px 26px rgba(0,0,0,.15); }
+.rare-assurance { font-size: 12px; }
+.footer-brand p,
+.footer-contact p { color: #c3cad4; font-size: 12px; line-height: 2; }
+.footer-top h3 { font-size: 14px; }
+.footer-top > div:not(.footer-brand) a { font-size: 12px; line-height: 1.8; }
+.footer-contact .footer-phone { display: inline-block; font-size: 14px !important; font-weight: 900; letter-spacing: .2px; }
+.footer-contact .footer-map { color: #ff858b !important; font-weight: 800; }
+.footer-contact .footer-address { overflow-wrap: anywhere; }
+.footer-cta { display: inline-flex !important; margin-top: 6px !important; }
+.footer-bottom { font-size: 11px; }
+
+@media (max-width: 1050px) {
+  .motorten-category-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .woocommerce ul.products,
+  .woocommerce-page ul.products { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .woocommerce div.product { gap: 18px; }
+}
+
+@media (max-width: 760px) {
+  .home-intro { align-items:flex-start; flex-direction:column; gap:10px; padding-top:13px; padding-bottom:5px; }
+  .home-intro h1 { font-size:19px; }
+  .home-intro p { font-size:11px; }
+  .home-intro-cta { width:100%; }
+  body.motorten-woocommerce-active { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .mobile-menu-btn { display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .main-nav a { display: flex; align-items: center; min-height: 42px; padding: 9px 7px; font-size: 13px; }
+  .hero-slider { min-height: 215px; }
+  .slider-arrow { width: 42px; height: 42px; }
+  .slider-toggle { width: 38px; height: 38px; }
+  .motorten-category-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .motorten-category-card { min-height: 128px; padding: 11px; gap: 7px; }
+  .motorten-category-icon { width: 42px; height: 42px; }
+  .motorten-category-svg { width: 28px; height: 28px; }
+  .motorten-category-card > b { font-size: 12px; }
+  .motorten-category-meta small { font-size: 10px; }
+  .product-name { font-size: 12px; }
+  .product-stock { font-size: 10px; }
+  .mini-btn { min-height: 40px; font-size: 10px; }
+  .woocommerce ul.products,
+  .woocommerce-page ul.products { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+  .woocommerce ul.products li.product,
+  .woocommerce-page ul.products li.product { padding: 9px; }
+  .woocommerce ul.products li.product a img { height: 135px; }
+  .woocommerce ul.products li.product .woocommerce-loop-product__title { font-size: 12px; }
+  .woocommerce ul.products li.product .price { font-size: 13px; }
+  .woocommerce div.product { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .woocommerce div.product .woocommerce-tabs,
+  .woocommerce div.product .related { grid-column: auto; }
+  .woocommerce div.product .product_title { font-size: 20px; }
+  .woocommerce div.product p.price,
+  .woocommerce div.product span.price { font-size: 22px; }
+  .woocommerce div.product .woocommerce-product-gallery { padding: 9px; }
+  .woocommerce table.shop_table th,
+  .woocommerce table.shop_table td { padding: 8px 6px; font-size: 11px; }
+  .footer-top > div:not(.footer-brand) a { min-height: 32px; }
+  .mobile-bottom-bar { height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
+  .mobile-bottom-bar a { min-width: 64px; min-height: 44px; justify-content: center; font-size: 11px; }
+}
+
+@media (max-width: 460px) {
+  .motorten-category-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .motorten-category-card { min-height: 116px; }
+  .hero-slider { min-height: 195px; }
+  .slider-dots { bottom: 5px; }
+  .slider-toggle { top: 8px; left: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .motorten-category-card:hover,
+  .product-card:hover,
+  .woocommerce ul.products li.product:hover { transform: none; }
+}
